@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eee4f5">
+<title>Aqish’s 24th Era · A Birthday Card</title>
+<style>
+:root{color-scheme:light;--ink:#3e2548;--plum:#633e70;--muted:#66516e;--paper:#fffaf4;--line:#c6a9d1;--serif:Georgia,'Times New Roman',serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:1rem/1.55 system-ui,sans-serif;background:radial-gradient(ellipse at 85% 15%,#fae9ed,transparent 54%),radial-gradient(ellipse at 15% 90%,#dbc6ed,transparent 64%),#eee4f5}
+h1,p{margin:0}
+.svg-library{position:absolute;width:0;height:0;overflow:hidden}
+main{width:min(100%,55rem);min-height:100vh;min-height:100svh;margin:auto;display:grid;align-content:center;padding:clamp(.85rem,4vw,2.8rem)}
+.label{color:var(--muted);font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.edition{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25rem 1rem;margin:0 .15rem .65rem}
+.paper{isolation:isolate;position:relative;display:grid;grid-template-columns:minmax(0,1fr);min-height:30rem;padding:clamp(2.3rem,7vw,4.2rem) clamp(1.25rem,6vw,4.5rem);overflow:hidden;text-align:center;border:1px solid var(--line);border-radius:.8rem;background:radial-gradient(ellipse at center,#fffdf9,var(--paper) 73%,#f8edf4);box-shadow:0 1.25rem 4rem #55325b24}
+.paper::before{position:absolute;inset:.52rem;content:"";border:1px solid #d9c0df;border-radius:.44rem;pointer-events:none;z-index:3}
+.scene{grid-area:1/1;z-index:2;align-self:center;min-width:0;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .28s ease,visibility 0s linear .28s}
+.scene.active{visibility:visible;opacity:1;pointer-events:auto;transition-delay:0s}
+.seal{display:grid;place-items:center;width:3.7rem;height:3.7rem;margin:0 auto .8rem;border:1px solid #bb98c6;border-radius:50%;background:#f1e4f4;color:var(--plum);box-shadow:inset 0 0 0 4px #fcf5fb;font:italic 1.55rem/1 var(--serif)}
+h1{max-width:17ch;margin:.5rem auto 0;font:400 clamp(2.25rem,7vw,5.1rem)/1 var(--serif);letter-spacing:-.052em;text-wrap:balance}
+h1 em{display:block;margin-top:.08em;color:var(--plum);font-weight:400}
+.wish{max-width:31ch;margin:.95rem auto 0;font:400 clamp(1.12rem,2.5vw,1.4rem)/1.48 var(--serif);color:var(--muted);text-wrap:balance}
+.open-actions,.magic-row{margin-top:1.25rem}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+button{min-height:46px;border:1px solid #af8ebb;border-radius:999px;background:#fffaf7;color:var(--plum);padding:.55rem .9rem;font:650 .91rem/1.35 system-ui,sans-serif;cursor:pointer}
+.primary{padding-inline:1.35rem;background:var(--plum);border-color:var(--plum);color:#fff8ff}
+.magic{border-style:dashed;background:#f5eaf7;color:#54305f}
+@media(hover:hover){button:hover{background:#f1e3f4}.primary:hover{background:#4a2c57;border-color:#4a2c57}}
+:focus-visible{outline:2px solid var(--plum);outline-offset:4px}
+.hint,.status{margin-top:.45rem;color:var(--muted);font-size:.85rem}
+.status:empty{margin:0}
+.footer{text-align:center;margin-top:.85rem}
+.floral,.ambient,.effects,.glow{position:absolute;pointer-events:none}
+.floral{width:clamp(5.5rem,26%,12.5rem);color:#a172af}
+.bottom{bottom:-.55rem;left:-.45rem;transform:rotate(-8deg)}
+.top{top:-.55rem;right:-.45rem;transform:rotate(172deg)}
+.floral svg{display:block;width:100%;height:auto;transform-origin:12% 92%}
+.cover .floral svg{animation:sway 1.9s ease-in-out both}
+.opened .floral svg{animation:bloom .9s .22s cubic-bezier(.2,.7,.3,1) both}
+@keyframes sway{0%,100%{transform:none}40%{transform:rotate(3deg)}70%{transform:rotate(-2deg)}}
+@keyframes bloom{from{opacity:.35;transform:scale(.78) rotate(-4deg)}to{opacity:1;transform:none}}
+.ambient{color:#b28ac0;width:1.05rem;height:1.05rem;opacity:.55;animation:spark 1.6s ease-in-out both}
+.ambient.first{top:21%;left:20%}.ambient.second{right:18%;bottom:18%;animation-delay:.22s}
+@keyframes spark{0%,100%{transform:none;opacity:.55}50%{transform:translateY(-.45rem) scale(1.12);opacity:.85}}
+.opened .ambient{visibility:hidden}
+.glow,.effects{inset:0;overflow:hidden}
+.glow{background:radial-gradient(ellipse at center,#e6c3f554,transparent 68%);opacity:0}
+.opened .glow{animation:glow 1.25s ease-out both}
+@keyframes glow{0%,100%{opacity:0}35%{opacity:1}}
+.petal,.floating-note{position:absolute;left:var(--x);top:var(--y)}
+.petal{width:var(--size);height:calc(var(--size)*1.5);background:var(--tint);border-radius:75% 20% 75% 30%;animation:fall var(--time) var(--lag) ease-in both}
+@keyframes fall{0%{opacity:0;transform:none}16%,72%{opacity:.65}100%{opacity:0;transform:translate(var(--drift),var(--drop)) rotate(230deg)}}
+.floating-note{color:var(--tint);font:700 1.35rem/1 var(--serif);animation:float 1.15s ease-in-out both}
+@keyframes float{0%{opacity:0;transform:translate(-50%,-50%) scale(.8)}22%{opacity:.9}100%{opacity:0;transform:translate(calc(-50% + var(--drift)),-3.5rem) scale(1.22)}}
+@media(max-width:36rem){.paper{min-height:28rem}.floral{opacity:.62}.top{top:-.85rem;right:-.65rem}.bottom{bottom:-.85rem;left:-.65rem}.ambient.first{left:12%}.ambient.second{right:11%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.floating-note{transform:translate(-50%,-50%)}.petal{display:none}}
+</style>
+</head>
+<body>
+<svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <defs>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12C11 17 7 13 0 12 7 11 11 7 12 0Z" fill="currentColor"/></symbol>
+  <g id="flower"><path d="M0 0c-13-2-15-11-8-13 4-1 6 2 8 6 2-6 7-8 11-4 3 4-1 9-6 11 7 0 10 3 8 7-3 4-9 3-12-3-1 7-8 9-11 4-3-4 2-8 10-8Z" fill="currentColor" stroke="#94739e" stroke-width=".7"/><circle r="2.6" fill="#f9e4a8" stroke="#b9979b" stroke-width=".6"/></g>
+  <symbol id="sprig" viewBox="0 0 200 224">
+   <g stroke="#8d7995" stroke-width="1.2" fill="none"><path d="M20 212Q78 152 67 52M18 211Q68 194 113 103M23 212Q87 209 152 150M21 207Q39 165 33 113M24 214Q112 224 172 194"/><path d="M59 150q-24-10-27-33 25 9 27 33Zm7-25q8-23 29-33-4 20-29 33Zm20 58q1-22 17-36 6 15-17 36Zm28-3q6-20 27-26-5 15-27 26Zm16 27q16-13 33-7-14 10-33 7Z" fill="#e4d9eb"/></g>
+   <use href="#flower" transform="translate(67 52) scale(1.55)" color="#d6b5e4"/><use href="#flower" transform="translate(113 103) rotate(25) scale(1.27)" color="#ecc4d7"/><use href="#flower" transform="translate(153 150) scale(.92)" color="#cbb1e0"/><use href="#flower" transform="translate(33 113) scale(.76)" color="#ecc4d7"/><use href="#flower" transform="translate(172 194) scale(.73)" color="#dbbce9"/>
+   <use href="#star" x="110" y="49" width="11" height="11"/><use href="#star" x="167" y="116" width="9" height="9"/><circle cx="141" cy="76" r="2" fill="currentColor"/>
+  </symbol>
+ </defs>
+</svg>
+<main>
+ <header class="edition label"><span>For Aqish</span><span>Birthday edition · 24</span></header>
+ <article class="paper cover" id="paper" aria-label="Aqish’s birthday card">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="floral bottom" aria-hidden="true"><svg viewBox="0 0 200 224" focusable="false"><use href="#sprig"/></svg></div>
+  <div class="floral top" aria-hidden="true"><svg viewBox="0 0 200 224" focusable="false"><use href="#sprig"/></svg></div>
+  <svg class="ambient first" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg><svg class="ambient second" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+  <div class="effects" id="effects" aria-hidden="true"></div>
+  <section class="scene active" id="cover" aria-labelledby="welcome">
+   <span class="seal" aria-hidden="true">24</span>
+   <p class="label">A new era begins</p>
+   <h1 id="welcome">Welcome to your <em>24th era, Aqish.</em></h1>
+   <div class="open-actions" id="open-actions" hidden>
+    <button class="primary" id="begin" type="button" aria-describedby="sound-note">Begin Your Era</button>
+    <p class="hint" id="sound-note">Opens with music</p>
+   </div>
+   <noscript><p class="wish">Happy 24th Birthday, Aqish! May this era be filled with love, laughter and beautiful memories.</p></noscript>
+  </section>
+  <section class="scene" id="inside" aria-labelledby="birthday" aria-hidden="true" inert>
+   <p class="label">A little note for your big day</p>
+   <h1 id="birthday" tabindex="-1">Happy 24th Birthday, <em>Aqish!</em></h1>
+   <p class="wish">May this era be filled with love, laughter and beautiful memories.</p>
+   <div class="magic-row"><button class="magic" id="magic" type="button"><span aria-hidden="true">♪</span> Make a little magic</button></div>
+   <div class="controls"><button id="music" type="button">Play music</button><button id="replay" type="button">Replay card</button></div>
+   <p class="status" id="status" role="status"></p>
+  </section>
+ </article>
+ <footer class="footer label">Made for your 24th era</footer>
+</main>
+<script>
+(() => {
+  'use strict';
+  const get = (id) => document.getElementById(id);
+  const paper = get('paper'), cover = get('cover'), inside = get('inside');
+  const begin = get('begin'), music = get('music'), magic = get('magic');
+  const status = get('status'), effects = get('effects');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const timers = new Set();
+  let open = false, press = null;
+  let engine, score, player;
+  let offset = 0, startedAt = 0, revision = 0, waiting = false;
+
+  // Original in-memory instrumental: eight bars of soft keys, bass and bell melody.
+  function renderScore(context) {
+    const rate = 22050, beat = .63, bar = beat * 4;
+    const harmony = [[45,57,60,64,67],[41,53,57,60,64],[48,55,60,64,67],[43,55,59,62,69],
+      [45,57,60,64,67],[41,53,57,60,65],[48,55,60,64,69],[43,55,59,62,67]];
+    const melody = [[76,79,81],[77,76,72],[74,79,76],[74,71,null],[76,81,84],[81,77,76],[79,76,74],[71,74,67]];
+    const buffer = context.createBuffer(1, Math.round(rate * bar * harmony.length), rate);
+    const samples = buffer.getChannelData(0);
+    function tone(midi, time, duration, gain, bell = false) {
+      const step = 2 * Math.PI * 440 * 2 ** ((midi - 69) / 12) / rate;
+      const start = Math.round(time * rate), length = Math.round(duration * rate);
+      const attack = rate * (bell ? .022 : .12);
+      for (let i = 0; i < length; i++) {
+        const phase = step * i;
+        const envelope = Math.min(1, i / attack) * (1 - i / length) ** (bell ? 2.5 : 1.65);
+        samples[(start + i) % samples.length] += gain * envelope *
+          (Math.sin(phase) + (bell ? .23 : .09) * Math.sin(2.004 * phase));
+      }
+    }
+    harmony.forEach(([root, ...notes], i) => {
+      const time = i * bar;
+      notes.forEach((note, j) => tone(note, time + j * .04, 2.8, .027));
+      [0, 1.5, 2.5].forEach((b) => tone(root, time + b * beat, .71, .068));
+      melody[i].forEach((note, j) => {
+        if (note === null) return;
+        const at = time + [.3, 1.25, 2.4][j] * beat;
+        tone(note, at, 1.55, .055, true);
+        tone(note, at + .32, 1.22, .012, true);
+      });
+    });
+    return buffer;
+  }
+
+  function reflectAudio() {
+    music.textContent = player ? 'Pause music' : waiting ? 'Cancel music' : 'Play music';
+  }
+
+  async function playMusic() {
+    const token = ++revision;
+    waiting = true;
+    status.textContent = '';
+    reflectAudio();
+    try {
+      const AudioEngine = window.AudioContext || window.webkitAudioContext;
+      if (!AudioEngine) throw new Error('Audio unavailable');
+      engine ||= new AudioEngine();
+      if (engine.state !== 'running') await engine.resume();
+      if (token !== revision || !open) return;
+      if (engine.state !== 'running') throw new Error('Audio unavailable');
+      score ||= renderScore(engine);
+      const source = engine.createBufferSource();
+      source.buffer = score;
+      source.loop = true;
+      source.connect(engine.destination);
+      startedAt = engine.currentTime;
+      source.start(0, offset);
+      player = source;
+    } catch {
+      if (token === revision) status.textContent = 'Music didn’t start. You can still enjoy the card or try Play music again.';
+    } finally {
+      if (token === revision) {
+        waiting = false;
+        reflectAudio();
+      }
+    }
+  }
+
+  function stopMusic(rewind = false) {
+    revision++;
+    waiting = false;
+    if (player) {
+      offset = (offset + Math.max(0, engine.currentTime - startedAt)) % score.duration;
+      player.stop();
+      player.disconnect();
+      player = null;
+    }
+    if (rewind) offset = 0;
+    reflectAudio();
+  }
+
+  function addEffect(element, lifetime) {
+    effects.append(element);
+    const timer = setTimeout(() => {
+      element.remove();
+      timers.delete(timer);
+    }, lifetime);
+    timers.add(timer);
+  }
+
+  function clearEffects() {
+    timers.forEach((timer) => clearTimeout(timer));
+    timers.clear();
+    effects.replaceChildren();
+  }
+
+  function petals() {
+    if (reduced.matches) return;
+    const colors = ['#d6b3e5', '#e8bfd5', '#bd9ed6'];
+    for (let i = 0; i < 22; i++) {
+      const petal = document.createElement('span');
+      petal.className = 'petal';
+      petal.style.cssText = `--x:${(i + Math.random()) / 22 * 100}%;--y:-1rem;--size:${5 + Math.random() * 7}px;--tint:${colors[i % colors.length]};--time:${2.1 + Math.random() * 1.4}s;--lag:${Math.random() * .65}s;--drift:${Math.random() * 66 - 33}px;--drop:${paper.clientHeight + 36}px`;
+      addEffect(petal, 4300);
+    }
+  }
+
+  function noteAt(x, y, drift = 0) {
+    const active = effects.querySelectorAll('.floating-note');
+    if (active.length >= 18) active[0].remove();
+    const glyphs = ['♪', '♫', '♬'], colors = ['#9873b2', '#ac82bc', '#8b66a5'];
+    const note = document.createElement('span');
+    note.className = 'floating-note';
+    note.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+    const clamp = (value, size) => Math.max(14, Math.min(Math.max(14, size - 14), value));
+    note.style.cssText = `--x:${clamp(x, effects.clientWidth)}px;--y:${clamp(y, effects.clientHeight)}px;--drift:${drift}px;--tint:${colors[Math.floor(Math.random() * colors.length)]}`;
+    addEffect(note, reduced.matches ? 620 : 1200);
+  }
+
+  function switchScene(from, to, focus) {
+    to.inert = false;
+    to.removeAttribute('aria-hidden');
+    to.classList.add('active');
+    focus.focus();
+    from.inert = true;
+    from.setAttribute('aria-hidden', 'true');
+    from.classList.remove('active');
+  }
+
+  begin.addEventListener('click', () => {
+    open = true;
+    paper.classList.replace('cover', 'opened');
+    switchScene(cover, inside, get('birthday'));
+    void playMusic();
+    petals();
+  });
+  music.addEventListener('click', () => {
+    if (waiting || player) stopMusic();
+    else void playMusic();
+  });
+  get('replay').addEventListener('click', () => {
+    open = false;
+    press = null;
+    stopMusic(true);
+    clearEffects();
+    status.textContent = '';
+    paper.classList.replace('opened', 'cover');
+    switchScene(inside, cover, begin);
+  });
+  magic.addEventListener('click', () => {
+    const target = magic.getBoundingClientRect(), layer = effects.getBoundingClientRect();
+    const x = target.left + target.width / 2 - layer.left;
+    const y = target.top - layer.top - 12;
+    if (reduced.matches) noteAt(x, y);
+    else [-27, 0, 27].forEach((shift) => noteAt(x + shift, y + Math.abs(shift) * .13, shift));
+  });
+
+  const isBlank = (target) => target === paper || target === inside;
+  paper.addEventListener('pointerdown', (event) => {
+    if (!open || event.button !== 0 || !event.isPrimary || !isBlank(event.target)) return;
+    press = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  });
+  paper.addEventListener('pointermove', (event) => {
+    if (press?.id === event.pointerId && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 9) press = null;
+  });
+  window.addEventListener('pointercancel', (event) => {
+    if (press?.id === event.pointerId) press = null;
+  });
+  window.addEventListener('pointerup', (event) => {
+    if (press?.id !== event.pointerId) return;
+    const tap = open && Math.hypot(event.clientX - press.x, event.clientY - press.y) <= 9 &&
+      isBlank(document.elementFromPoint(event.clientX, event.clientY));
+    press = null;
+    if (!tap || window.getSelection()?.toString()) return;
+    const layer = effects.getBoundingClientRect();
+    noteAt(event.clientX - layer.left, event.clientY - layer.top, Math.random() * 22 - 11);
+  });
+  reduced.addEventListener('change', clearEffects);
+  window.addEventListener('pagehide', () => stopMusic());
+  get('open-actions').hidden = false;
+})();
+</script>
+</body>
+</html>
