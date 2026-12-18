@@ -1,15 +1,18 @@
-Interactive Birthday Card     # Fakhrul, 25th Birthday
-├─ Visual Identity            # Midnight navy, electric blue, silver accents and bold typography.
-├─ Opening Screen             # Display “Level 25 Unlocked” with a glowing number 25.
-├─ Start Celebration          # Tap “Let’s Go” to launch the birthday experience.
-├─ Birthday Countdown         # Animate a countdown from 3 to 1.
-├─ Birthday Reveal            # Launch fireworks and reveal “Happy 25th Birthday, Fakhrul!”
-│  └─ Reduced Motion          # Show a static celebration graphic instead of animated fireworks when reduced motion is enabled.
-├─ Birthday Message           # “Here’s to bigger dreams, better adventures and unforgettable memories.”
-├─ Mystery Gifts              # Show three closed boxes. Open them in any order; each wish stays visible once revealed.
-│  ├─ Gift of Success         # May your ambitions become achievements.
-│  ├─ Gift of Adventure       # May life take you somewhere extraordinary.
-│  └─ Gift of Happiness       # May the good days always outweigh the bad.
-├─ Celebration Music          # Start with music off. Play an upbeat instrumental birthday melody only when turned on.
-│  └─ Music Toggle            # Turn the music on or stop playback by turning it off.
-└─ Replay Celebration         # Return to “Level 25 Unlocked,” close all gifts, stop the music, and clear any active timers or fireworks.
+Interactive Birthday Card   # Aqish, 24th Birthday
+├─ Visual Identity          # Handwritten-card feel: ivory paper on soft lavender, plum serif headlines, a small “24” seal and delicate flowers in opposite corners. Keep the dreamy Swiftie inspiration subtle.
+├─ Cover                    # “Welcome to your 24th era, Aqish.”
+│  ├─ Ambient Motion        # Let a few sparkles float and the flowers sway gently, then settle rather than loop.
+│  └─ Begin Your Era        # Use the only solid-fill button, with “Opens with music” underneath. Keep the page silent until the button is activated.
+├─ Birthday Reveal          # Keep the card in place and crossfade from the cover. Show the greeting and wish immediately, even if music fails to start.
+│  ├─ Birthday Title        # “Happy 24th Birthday, Aqish!” Move keyboard focus to the greeting when the card opens.
+│  ├─ Birthday Wish         # “May this era be filled with love, laughter and beautiful memories.”
+│  └─ Reveal Effects        # Use one brief wave of petals in a soft lavender glow, then let flowers bloom around the edges without covering the text.
+├─ Musical Surprise         # Optional and available after the wish, even with music paused.
+│  ├─ Make a little magic   # Place a small, keyboard-accessible “♪ Make a little magic” button beneath the wish. It releases a few notes.
+│  ├─ Tap the Card          # Tapping or clicking a blank area releases one note at that spot. Scrolling, selecting text and using controls must not trigger notes.
+│  └─ Note Animation        # Vary the glyphs (♪, ♫, ♬) and pastel-purple shades. Let notes gently rise, scale and fade without blocking the text.
+├─ Card Controls            # Place secondary, text-labeled controls below the message and musical surprise.
+│  ├─ Play / Pause Music    # Use a licensed dreamy pop instrumental. Keep the control visible after opening and label it “Pause music” or “Play music” to match the playback state.
+│  └─ Replay Card           # Stop and rewind music, clear petals and notes, reset the animations, and return focus to “Begin Your Era”. Stay silent until it is activated again.
+└─ Mobile & Accessibility   # Use one column on mobile, generous touch targets, readable contrast and visible keyboard focus. Keep illustrations clear of the text.
+   └─ Reduced Motion        # Skip ambient and reveal motion, show the finished floral design immediately, and replace floating notes with a brief stationary note.
