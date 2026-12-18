@@ -1,12 +1,15 @@
-Interactive Birthday Card   # Balqis
-├─ Open Card                # Display a pink cake with a lit candle under a starry sky.
-├─ Make a Wish              # Display “Balqis, make a wish.”
-├─ Blow Out Candle          # Tap the candle to extinguish the flame and release smoke.
-├─ Reveal Garden            # Fade the night sky to pink as flowers bloom and petals fall.
-│  ├─ Birthday Title        # “Happy birthday, Balqis”
-│  └─ Birthday Wish         # “May this year bring you good people, easy laughter, and every small wish you were too shy to say out loud.”
-├─ Interactive Garden       # Bloom a new flower wherever she taps.
-├─ Music Box                # Play a music-box rendition of “Happy Birthday”.
-│  ├─ Play Music            # Start the birthday melody.
-│  └─ Stop Music            # Stop playback manually or automatically when the melody ends.
-└─ Relight Candle           # Clear the garden, stop the music and restore the initial scene.
+Interactive Birthday Card     # Fakhrul, 25th Birthday
+├─ Visual Identity            # Midnight navy, electric blue, silver accents and bold typography.
+├─ Opening Screen             # Display “Level 25 Unlocked” with a glowing number 25.
+├─ Start Celebration          # Tap “Let’s Go” to launch the birthday experience.
+├─ Birthday Countdown         # Animate a countdown from 3 to 1.
+├─ Birthday Reveal            # Launch fireworks and reveal “Happy 25th Birthday, Fakhrul!”
+│  └─ Reduced Motion          # Show a static celebration graphic instead of animated fireworks when reduced motion is enabled.
+├─ Birthday Message           # “Here’s to bigger dreams, better adventures and unforgettable memories.”
+├─ Mystery Gifts              # Show three closed boxes. Open them in any order; each wish stays visible once revealed.
+│  ├─ Gift of Success         # May your ambitions become achievements.
+│  ├─ Gift of Adventure       # May life take you somewhere extraordinary.
+│  └─ Gift of Happiness       # May the good days always outweigh the bad.
+├─ Celebration Music          # Start with music off. Play an upbeat instrumental birthday melody only when turned on.
+│  └─ Music Toggle            # Turn the music on or stop playback by turning it off.
+└─ Replay Celebration         # Return to “Level 25 Unlocked,” close all gifts, stop the music, and clear any active timers or fireworks.
