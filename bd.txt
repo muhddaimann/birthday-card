@@ -1,0 +1,12 @@
+Interactive Birthday Card   # Balqis
+├─ Open Card                # Display a pink cake with a lit candle under a starry sky.
+├─ Make a Wish              # Display “Balqis, make a wish.”
+├─ Blow Out Candle          # Tap the candle to extinguish the flame and release smoke.
+├─ Reveal Garden            # Fade the night sky to pink as flowers bloom and petals fall.
+│  ├─ Birthday Title        # “Happy birthday, Balqis”
+│  └─ Birthday Wish         # “May this year bring you good people, easy laughter, and every small wish you were too shy to say out loud.”
+├─ Interactive Garden       # Bloom a new flower wherever she taps.
+├─ Music Box                # Play a music-box rendition of “Happy Birthday”.
+│  ├─ Play Music            # Start the birthday melody.
+│  └─ Stop Music            # Stop playback manually or automatically when the melody ends.
+└─ Relight Candle           # Clear the garden, stop the music and restore the initial scene.
